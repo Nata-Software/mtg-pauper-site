@@ -77,7 +77,7 @@ export async function getOpensRanking(opts?: {
   const season = opts?.season ?? MPL_SEASON;
   const hideClassified = opts?.hideClassified ?? false;
 
-  const [stages, spots] = await Promise.all([
+  const [stages, spots, aliases] = await Promise.all([
     prisma.mplStage.findMany({
       where: { season, kind: "open", countsForRanking: true },
       orderBy: { ordinal: "asc" },
@@ -87,10 +87,22 @@ export async function getOpensRanking(opts?: {
       where: { season, meleeUsername: { not: null } },
       select: { meleeUsername: true },
     }),
+    prisma.mplAccountAlias.findMany({ select: { alias: true, canonical: true } }),
   ]);
 
+  // A player with two melee accounts is one person: count their points together,
+  // and let a spot held under either handle mark both. Without this their points
+  // split, and the half still showing as unclassified holds a qualifying place
+  // that belongs to the next player down.
+  const aliasOf = new Map(
+    aliases.map((a) => [normUsername(a.alias), normUsername(a.canonical)]),
+  );
+  const canonical = (u: string) => aliasOf.get(u) ?? u;
+
   const spotUsernames = new Set(
-    spots.map((s) => normUsername(s.meleeUsername)).filter(Boolean),
+    spots
+      .map((s) => canonical(normUsername(s.meleeUsername)))
+      .filter(Boolean),
   );
 
   const agg = new Map<
@@ -106,7 +118,9 @@ export async function getOpensRanking(opts?: {
 
   for (const stage of stages) {
     for (const r of stage.results) {
-      const username = normUsername(r.username) || normUsername(r.player);
+      const username = canonical(
+        normUsername(r.username) || normUsername(r.player),
+      );
       if (!username) continue;
       let a = agg.get(username);
       if (!a) {

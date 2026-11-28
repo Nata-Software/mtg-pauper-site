@@ -1,0 +1,29 @@
+{
+  "_comment": [
+    "The 3º Open was a Trios (team) event. melee only ever saw one player per",
+    "team -- the store confirms 'somente o jogador B que se inscrevia no melee'",
+    "-- so the scrape returns 9 rows for 27 players. This file restores the",
+    "other two, who scored exactly what their team scored.",
+    "",
+    "`b` is the melee username that registered; `a` and `c` are their team-mates.",
+    "`handle` is that player's own melee account, when known -- points can only",
+    "be credited to a player we can identify. A null handle means the player is",
+    "recorded for the record but not scored; fill it in and re-run the script.",
+    "",
+    "Re-apply with: node scripts/apply-trios-roster.mjs --apply",
+    "Importing the 3º Open again REPLACES its rows, so re-run this afterwards."
+  ],
+  "season": 2026,
+  "ordinal": 3,
+  "teams": [
+    { "b": "luccianolf",    "a": { "name": "Gui Gomes",        "handle": null },         "c": { "name": "Pinheiro",         "handle": "rhods" } },
+    { "b": "guspiatto",     "a": { "name": "José Ramos",       "handle": null },         "c": { "name": "Bruno Barolo",     "handle": null } },
+    { "b": "vagal",         "a": { "name": "Cabelo",           "handle": null },         "c": { "name": "Matheus",          "handle": null } },
+    { "b": "brunocarmo",    "a": { "name": "Fabiano",          "handle": null },         "c": { "name": "Bruno",            "handle": null } },
+    { "b": "furquim",       "a": { "name": "Ronald",           "handle": null },         "c": { "name": "Gustavo",          "handle": null } },
+    { "b": "korvach",       "a": { "name": "Fernando Pigatto", "handle": null },         "c": { "name": "Ralf Ricardo",     "handle": null } },
+    { "b": "williamoshiro", "a": { "name": "Willian Molinari", "handle": null },         "c": { "name": "Robson Mantovani", "handle": null } },
+    { "b": "buzon",         "a": { "name": "Letícia Shira",    "handle": "leshira" },    "c": { "name": "Augusto Yutha",    "handle": "mayhm" } },
+    { "b": "vat69",         "a": { "name": "Felipe Darbello",  "handle": "felove10" },   "c": { "name": "Paulo Darbello",   "handle": "darbello" } }
+  ]
+}

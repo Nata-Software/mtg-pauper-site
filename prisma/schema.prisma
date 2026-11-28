@@ -197,3 +197,23 @@ model MplSpot {
   @@index([meleeUsername])
   @@index([stageId])
 }
+
+/// One melee account that is really the same human as another. Players
+/// sometimes register a second account (a lost password, a new phone), and the
+/// ranking aggregates by `username` — so without this their points split in
+/// two, and a Final spot held under one handle does not mark the other. Augusto
+/// Yasuda played Opens 1-8 as `mayhm` and the 50K as `yutha`; because the spot
+/// was recorded against `yutha`, `mayhm` kept showing as still-qualifying and
+/// pushed the real 8th qualifier off the list.
+///
+/// Never inferred from a matching display name alone: two people can share one.
+/// The pair is only merged once their appearances are disjoint AND the store
+/// confirms it.
+model MplAccountAlias {
+  alias     String   @id // the secondary melee username (lowercased)
+  canonical String // the username to count the points under
+  note      String? // why we believe it is one person
+  createdAt DateTime @default(now())
+
+  @@index([canonical])
+}

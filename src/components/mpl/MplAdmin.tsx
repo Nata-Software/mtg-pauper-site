@@ -57,8 +57,8 @@ function copy(locale: Locale) {
     stageNo: pt ? "Número da etapa" : "Stage number",
     stageNoHint: pt ? "Detectado pelo nome" : "Auto-detected from the name",
     teamEvent: pt
-      ? "Evento por equipes (Trios) — fora do ranking de pontos"
-      : "Team event (Trios) — excluded from the points ranking",
+      ? "Evento por equipes (Trios) — rode scripts/apply-trios-roster.mjs para somar os trios"
+      : "Team event (Trios) — run scripts/apply-trios-roster.mjs to score the full trios",
     importBtn: pt ? "Importar Open" : "Import Open",
     importing: pt ? "Importando…" : "Importing…",
     awardTitle: pt ? "2 · Definir as vagas" : "2 · Award the spots",
