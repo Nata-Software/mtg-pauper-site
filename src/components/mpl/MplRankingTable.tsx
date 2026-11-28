@@ -90,8 +90,16 @@ export function MplRankingTable({
                         </span>
                       )}
                       {r.classified && !r.qualifies && (
-                        <span className="ml-2 rounded-full bg-neutral-200 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-neutral-600 dark:bg-neutral-800 dark:text-neutral-300">
+                        <span
+                          title={r.spotSource ?? undefined}
+                          className="ml-2 rounded-full bg-neutral-200 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-neutral-600 dark:bg-neutral-800 dark:text-neutral-300"
+                        >
                           {t(locale, "mpl.badge.classified")}
+                        </span>
+                      )}
+                      {r.classified && !r.qualifies && r.spotSource && (
+                        <span className="ml-1.5 text-[11px] font-normal normal-case text-neutral-400 dark:text-neutral-500">
+                          {r.spotSource}
                         </span>
                       )}
                     </td>

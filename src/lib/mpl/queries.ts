@@ -25,6 +25,11 @@ export type MplRankingRow = {
   plays: number;
   avgRank: number;
   classified: boolean;
+  /** Where an already-classified player won their spot ("Ranking Paralelo
+   * Abril Mont - Terça"). Shown on the badge, because a player can top the
+   * Opens points AND hold a spot won somewhere else entirely — without the
+   * source it reads as though the Opens gave it to them. */
+  spotSource: string | null;
   /** one of the first RANKING_SPOTS players not already holding a spot — i.e.
    * would actually take a Final spot from the Opens Ranking. */
   qualifies: boolean;
@@ -85,7 +90,7 @@ export async function getOpensRanking(opts?: {
     }),
     prisma.mplSpot.findMany({
       where: { season, meleeUsername: { not: null } },
-      select: { meleeUsername: true },
+      select: { meleeUsername: true, source: true },
     }),
     prisma.mplAccountAlias.findMany({ select: { alias: true, canonical: true } }),
   ]);
@@ -99,11 +104,12 @@ export async function getOpensRanking(opts?: {
   );
   const canonical = (u: string) => aliasOf.get(u) ?? u;
 
-  const spotUsernames = new Set(
-    spots
-      .map((s) => canonical(normUsername(s.meleeUsername)))
-      .filter(Boolean),
-  );
+  const spotSourceOf = new Map<string, string>();
+  for (const sp of spots) {
+    const u = canonical(normUsername(sp.meleeUsername));
+    if (u && !spotSourceOf.has(u)) spotSourceOf.set(u, sp.source);
+  }
+  const spotUsernames = new Set(spotSourceOf.keys());
 
   const agg = new Map<
     string,
@@ -142,6 +148,7 @@ export async function getOpensRanking(opts?: {
       plays: a.ranks.length,
       avgRank: a.ranks.reduce((x, y) => x + y, 0) / a.ranks.length,
       classified: spotUsernames.has(a.username),
+      spotSource: spotSourceOf.get(a.username) ?? null,
       qualifies: false,
       perStage: a.perStage,
     }))
