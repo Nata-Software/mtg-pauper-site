@@ -166,3 +166,36 @@ is unset). On this WSL machine Node lives at `~/.local/node` — add it with
   Looker; see the README "Counting" note.
 - **Vercel build fails** → open the build logs; usually a missing env var or a
   Prisma generate error.
+
+### Trios (team) Opens
+
+melee registers **one player per team**, so a Trios Open scrapes back a third of
+its players and imports with `countsForRanking=false` — scoring only the
+captains would rob the other two thirds.
+
+The rosters live in `scripts/mpl-data/trios-roster.json`. After importing (or
+re-importing) a Trios stage, run:
+
+```bash
+DATABASE_URL="$PROD" node scripts/apply-trios-roster.mjs --apply
+```
+
+It adds a result row for each team-mate and flips the stage back to counting.
+A team-mate with no `handle` cannot be scored — the script lists them; add the
+handle and re-run.
+
+### One player, two melee accounts
+
+Players sometimes register a second account. The ranking aggregates by
+`username`, so their points split in two and a Final spot held under one handle
+leaves the other showing as still-qualifying — which pushes a real qualifier off
+the list. `MplAccountAlias` maps the secondary handle to the primary; the Opens
+ranking reads it for both points and spots.
+
+Only merge when the two accounts' appearances are **disjoint** and the store
+confirms it — two people can genuinely share a display name. To find candidates:
+
+```sql
+SELECT player, count(DISTINCT username), string_agg(DISTINCT username, ', ')
+  FROM "MplResult" GROUP BY player HAVING count(DISTINCT username) > 1;
+```

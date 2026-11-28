@@ -273,9 +273,9 @@ const dict = {
   "mpl.view.stages": { en: "Stages", "pt-BR": "Etapas" },
   "mpl.view.classified": { en: "Classified", "pt-BR": "Classificados" },
   "mpl.ranking.subtitle": {
-    en: "Cumulative melee points across every Open (win 3 · draw 1 · loss 0). The top {spots} not already holding a spot qualify for the Final. Trios stage excluded.",
+    en: "Cumulative melee points across every Open (win 3 · draw 1 · loss 0). The top {spots} not already holding a spot qualify for the Final.",
     "pt-BR":
-      "Pontos acumulados do melee em todos os Opens (vitória 3 · empate 1 · derrota 0). Os {spots} melhores que ainda não têm vaga se classificam para a Final. Etapa de Trios excluída.",
+      "Pontos acumulados do melee em todos os Opens (vitória 3 · empate 1 · derrota 0). Os {spots} melhores que ainda não têm vaga se classificam para a Final.",
   },
   "mpl.ranking.hideClassified": {
     en: "Hide players who already have a spot",
@@ -301,7 +301,7 @@ const dict = {
     "pt-BR": "Vagas na Final por este Open",
   },
   "mpl.stages.players": { en: "players", "pt-BR": "jogadores" },
-  "mpl.stages.trios": { en: "Trios (team) — not in ranking", "pt-BR": "Trios (equipes) — fora do ranking" },
+  "mpl.stages.trios": { en: "Trios (team event)", "pt-BR": "Trios (equipes)" },
   "mpl.stages.viewMelee": { en: "View on melee", "pt-BR": "Ver no melee" },
   "mpl.stages.more": { en: "+{n} more", "pt-BR": "+{n} mais" },
   "mpl.classified.subtitle": {
